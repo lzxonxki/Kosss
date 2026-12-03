@@ -1,0 +1,9 @@
+#!/usr/bin/env python
+# Build from this folder:  python -m SCons platform=windows
+env = SConscript("godot-cpp/SConstruct")
+env.Append(CPPPATH=["src/"])
+library = env.SharedLibrary(
+    "../bin/libkosss{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+    source=Glob("src/*.cpp"),
+)
+Default(library)

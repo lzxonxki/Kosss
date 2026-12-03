@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# C++ build output (the DLLs in bin/ are committed so the game runs without compiling)
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.ilk
+.sconsign*.dblite
+# Godot's hot-reload copies of the DLL
+bin/~*
